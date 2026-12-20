@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Заявка · Кабинет покупателя · Плазма</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#items">К составу заявки</a>
+  <div class="symbols" aria-hidden="true"><!--PARTS--></div>
+  <header>
+    <div class="wrap topbar">
+      <div class="brand"><img src="./assets/mark.svg" alt="" width="34" height="36">Плазма</div>
+      <span class="subtitle">Кабинет покупателя</span>
+      <button class="buyer" aria-haspopup="dialog" aria-controls="payer">
+        <span class="tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V4a1 1 0 011-1h9v18m0-14h4v14M8 7h3m-3 4h3m-3 4h3m-3 6v-2h3v2"/></svg></span>
+        <span id="company">Реквизиты</span>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <noscript>Включите JavaScript в браузере для просмотра учебной заявки.</noscript>
+    <div class="heading">
+      <h1 id="title">Заявка</h1>
+      <label class="picker">Демо-сценарий
+        <span class="choice">
+          <select id="scenario">
+            <option value="received">Заявка получена</option>
+            <option value="matching">Подбор товаров</option>
+            <option value="offer" selected>Часть предложения готова</option>
+          </select>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </span>
+      </label>
+    </div>
+    <p id="error" role="alert" hidden>Не удалось открыть заявку. Обновите страницу. Если ошибка повторится, проверьте сборку проекта.</p>
+
+    <div id="order" hidden>
+      <section class="summary" aria-label="Состояние заявки">
+        <div class="status">
+          <img class="illustration" src="./assets/box.svg" alt="">
+          <h2 id="progress"></h2>
+          <div class="bar" aria-hidden="true"></div>
+          <p id="message"></p>
+          <button type="button" class="link details" aria-haspopup="dialog" aria-controls="payer">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V4a1 1 0 011-1h9v18m0-14h4v14M8 7h3m-3 4h3m-3 4h3m-3 6v-2h3v2"/></svg>Реквизиты плательщика
+          </button>
+        </div>
+
+        <div class="invoice">
+          <div class="invoice-top">
+            <span class="file"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v13a2 2 0 01-2 2H6a2 2 0 01-2-2V4a2 2 0 012-2zM13 2v6h6M8 12h7m-7 4h5"/></svg><span id="invoice-title"></span></span>
+            <span id="payment" class="badge"></span>
+          </div>
+          <strong id="total" class="total"></strong>
+          <p id="explanation"></p>
+          <div id="document">
+            <a class="download" download="invoice-demo.pdf"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 002 2h12a2 2 0 002-2v-4"/></svg> Скачать счёт PDF</a>
+            <p class="notice">Учебный документ. Не для оплаты.</p>
+          </div>
+          <p id="not-issued" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0zM12 7v5l3 2"/></svg> Счёт ещё не выставлен</p>
+        </div>
+      </section>
+
+      <ol class="timeline" aria-label="Этапы обработки заявки">
+        <li>Заявка получена</li>
+        <li>Подбор товаров</li>
+        <li>Часть предложения готова</li>
+        <li>Подбор завершён</li>
+      </ol>
+
+      <section id="items" aria-labelledby="items-title">
+        <div class="toolbar">
+          <h2 id="items-title" tabindex="-1">Состав заявки</h2>
+          <div class="filters" role="group" aria-label="Статус товара">
+            <button data-filter="all" aria-pressed="true">Все <span></span></button>
+            <button data-filter="matched" aria-pressed="false">Подобраны <span></span></button>
+            <button data-filter="pending" aria-pressed="false">В подборе <span></span></button>
+          </div>
+          <label class="search">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10a7 7 0 11-14 0 7 7 0 0114 0zM15 15l6 6"/></svg>
+            <input id="query" type="search" aria-label="Поиск по названию или артикулу" placeholder="Поиск по товарам" autocomplete="off">
+          </label>
+        </div>
+        <div class="sheet">
+          <table aria-labelledby="items-title">
+            <colgroup><col><col><col><col><col><col></colgroup>
+            <thead>
+              <tr>
+                <th scope="col">Ваша заявка</th>
+                <th scope="col">Товар поставщика</th>
+                <th scope="col" class="num">Кол-во</th>
+                <th scope="col" class="num">Цена</th>
+                <th scope="col" class="num">Сумма</th>
+                <th scope="col">Отгрузка</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+          <div id="empty" hidden>
+            <h3>Подходящих позиций нет</h3>
+            <p>Попробуйте другое название, артикул или фильтр.</p>
+            <button class="link" id="reset">Показать все позиции</button>
+          </div>
+        </div>
+        <div class="foot">
+          <span id="shown"></span>
+          <span id="caption"></span>
+        </div>
+      </section>
+      <span class="sr" id="announcement" role="status"></span>
+    </div>
+  </main>
+
+  <dialog id="payer" aria-labelledby="dialog-title">
+    <form method="dialog">
+      <h2 id="dialog-title">Реквизиты плательщика</h2>
+      <button aria-label="Закрыть" autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18L18 6"/></svg></button>
+    </form>
+    <dl></dl>
+    <p></p>
+  </dialog>
+
+  <template id="product">
+    <tr>
+      <th scope="row">
+        <div class="request">
+          <span class="picture" aria-hidden="true"><svg viewBox="0 0 64 64"><use/></svg></span>
+          <span><span class="label">Ваша заявка</span><span class="client"></span></span>
+        </div>
+      </th>
+      <td class="proposal">
+        <span class="label">Товар поставщика</span>
+        <span class="supplier"></span>
+        <small></small>
+      </td>
+      <td class="num"><span class="label">Количество</span><span class="qty"></span></td>
+      <td class="num"><span class="label">За единицу</span><span class="price"></span></td>
+      <td class="num"><span class="label">Сумма</span><strong class="sum"></strong></td>
+      <td class="shipping"><span class="label">Отгрузка</span><strong></strong><span class="after"></span></td>
+    </tr>
+  </template>
+  <script type="application/json" id="data"><!--ORDER_DATA--></script>
+</body>
+</html>
